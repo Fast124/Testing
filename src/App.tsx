@@ -1,41 +1,49 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Menu } from './components/Menu';
-import { ReviewSection } from './components/ReviewSection';
-import { ContactMap } from './components/ContactMap';
+import { ProgramSection } from './components/ProgramSection';
+import { CreatorAndWhopSection } from './components/CreatorAndWhopSection';
+import { PartnershipsSection } from './components/PartnershipsSection';
+import { CREATOR_DATA, EBOOK_DATA } from './constants';
 
 export default function App() {
-  const [isNight, setIsNight] = useState(false);
-
-  useEffect(() => {
-    if (isNight) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isNight]);
-
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${isNight ? 'bg-[#0A0A0A] text-white' : 'bg-neutral-50 text-neutral-900'} font-sans`}>
-      <Navbar isNight={isNight} onToggleNight={() => setIsNight(!isNight)} />
-      
-      <main>
-        <Hero isNight={isNight} />
-        <Menu isNight={isNight} />
-        <ReviewSection />
-        <ContactMap />
+    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#0F1115]">
+      <Navbar />
+
+      <main className="flex-1">
+        <Hero />
+        <ProgramSection />
+        <CreatorAndWhopSection />
+        <PartnershipsSection />
       </main>
 
-      <footer className="py-12 border-t border-neutral-200 dark:border-neutral-800 text-center">
-        <p className="text-sm text-neutral-500">© 2024 DEMO. ALL RIGHTS RESERVED.</p>
-        <p className="text-xs mt-2 opacity-50 tracking-widest font-mono">ESTD 2024</p>
+      <footer className="border-t border-zinc-200 bg-[#F8F9FA] py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-zinc-800">
+              {EBOOK_DATA.collabCredit}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>8-Week Two-Phase Fitness eBook</span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={CREATOR_DATA.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-900 transition-colors"
+            >
+              {CREATOR_DATA.instagramHandle}
+            </a>
+            <a
+              href={`mailto:${CREATOR_DATA.email}`}
+              className="hover:text-zinc-900 transition-colors"
+            >
+              {CREATOR_DATA.email}
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   );

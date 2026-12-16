@@ -1,64 +1,134 @@
-import { Dish, Review } from './types';
+import { GuideChapter, PartnershipTopic, ProgramPhase } from './types';
 
-export const MENU_ITEMS: Dish[] = [
+export const EBOOK_DATA = {
+  title: '8-Week Two-Phase Training Guide',
+  subtitle: '21-page structured fitness guide crafted for consistency, strength, and sustainable progression.',
+  collabCredit: 'Tatjana × Zyvflo',
+  pageCount: '21 Pages',
+  duration: '8 Weeks · Two Phases',
+  formats: 'Instant PDF + Mobile EPUB',
+  platform: 'Whop',
+  whopUrl: 'https://whop.com',
+  originalPrice: '$18.74',
+  salePrice: '$14.99',
+  discountNote: '20% ongoing discount applied automatically — no code needed',
+  deliverables: [
+    '21-page digital eBook formatted for desktop & mobile',
+    'Instant PDF + Mobile EPUB download via Whop after checkout',
+    'Complete 8-week structure split into two focused phases',
+    'Practical execution cues, pacing notes, and tracking sheets',
+  ],
+};
+
+export const CREATOR_DATA = {
+  name: 'Tatjana',
+  title: 'Digital Creator · Fitness & Wellness',
+  instagramHandle: '@tanjica.tatjana',
+  instagramUrl: 'https://www.instagram.com/tanjica.tatjana/',
+  threadsUrl: 'https://www.threads.net/@tanjica.tatjana',
+  gymHandle: '@ghetto_gym_bor',
+  gymUrl: 'https://www.instagram.com/ghetto_gym_bor/',
+  location: 'Srbija',
+  followers: '24.4K',
+  posts: '268',
+  email: 'Ghettotanjica@gmail.com',
+  pillars: [
+    'Fitness & Wellness',
+    'Beauty & Fashion',
+    'Lifestyle & Daily Moments',
+    'UGC & Brand Collaborations',
+  ],
+  bio: 'Fitness and lifestyle creator sharing everyday training, wellness routines, fashion aesthetics, and authentic UGC storytelling from Serbia.',
+};
+
+export const PROGRAM_PHASES: ProgramPhase[] = [
   {
-    id: '1',
-    name: 'Classic Margherita Pizza',
-    price: '$15.00',
-    description: 'A delicious, photorealistic 3D view of our authentic Margherita pizza, featuring fresh melted mozzarella, rich tomato sauce, and fresh basil leaves on a white plate.',
-    image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1000&auto=format&fit=crop',
-    modelUrl: 'https://raw.githubusercontent.com/Fast124/Testing/main/pizza.glb', // Direct GitHub model URL
-    category: 'Main Course',
+    id: 'phase-1',
+    label: 'Phase 01',
+    weeks: 'Weeks 1–4',
+    title: 'Foundation, Form & Training Rhythm',
+    summary:
+      'Build repeatable weekly momentum, lock in movement mechanics, and establish measurable training baselines without burnout.',
+    focusAreas: [
+      {
+        heading: 'Controlled Tempo & Form',
+        detail: 'Establish clean range of motion and mind-muscle connection across foundational lifts.',
+      },
+      {
+        heading: 'Repeatable Weekly Cadence',
+        detail: 'Structured training blocks designed to fit busy schedules with clear rest and recovery windows.',
+      },
+      {
+        heading: 'Baseline Tracking',
+        detail: 'Log working weights and rep quality so Phase 02 progression is data-driven rather than guesswork.',
+      },
+    ],
+    weeklyHighlights: [
+      'Week 01 · Movement calibration and baseline sets',
+      'Week 02 · Volume stabilization and tempo control',
+      'Week 03 · Controlled progressive load increases',
+      'Week 04 · Phase 1 checkpoint and recovery reset',
+    ],
   },
   {
-    id: '2',
-    name: 'Wagyu Ribeye',
-    price: '$85.00',
-    description: 'A5 Miyazki Wagyu steak, scorched leeks, bone marrow butter, and red wine reduction.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000&auto=format&fit=crop',
-    modelUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', // Placeholder model
-    category: 'Main Course',
+    id: 'phase-2',
+    label: 'Phase 02',
+    weeks: 'Weeks 5–8',
+    title: 'Progressive Overload & Peak Definition',
+    summary:
+      'Step up training intensity using the strength foundation built in Phase 01 to drive visible conditioning and performance gains.',
+    focusAreas: [
+      {
+        heading: 'Intentional Intensity Scaling',
+        detail: 'Strategic rep-range shifts and progressive overload targets across key compound and accessory work.',
+      },
+      {
+        heading: 'Targeted Conditioning',
+        detail: 'Balanced conditioning finishers and focused sculpting sets aligned with your weekly recovery.',
+      },
+      {
+        heading: 'Sustainable Post-Week 8 Plan',
+        detail: 'Clear guidance on maintaining momentum and cycling your next training block after completing Week 8.',
+      },
+    ],
+    weeklyHighlights: [
+      'Week 05 · Phase 2 transition and intensity ramp',
+      'Week 06 · Peak working-set progression',
+      'Week 07 · High-focus hypertrophy & conditioning push',
+      'Week 08 · Final benchmark week & next-cycle roadmap',
+    ],
   },
-  {
-    id: '3',
-    name: 'Deconstructed Tiramisu',
-    price: '$20.00',
-    description: 'Espresso-soaked sponge, mascarpone foam, cocoa soil, and gold leaf.',
-    image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=1000&auto=format&fit=crop',
-    modelUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', // Placeholder model
-    category: 'Dessert',
-  },
-  {
-    id: '4',
-    name: 'Scallop Crudité',
-    price: '$23.50',
-    description: 'Hokkaido scallops, yuzu kosho, pickled radish, and cilantro oil.',
-    image: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?q=80&w=1000&auto=format&fit=crop',
-    modelUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', // Placeholder model
-    category: 'Appetizer',
-  }
 ];
 
-export const REVIEWS: Review[] = [
+export const GUIDE_CHAPTERS: GuideChapter[] = [
   {
-    id: '1',
-    user: 'Alex Rivera',
-    rating: 5,
-    comment: 'The 3D preview is genius! It helped me decide exactly what to order. The Wagyu was melt-in-your-mouth perfection.',
-    date: '2024-03-15',
+    number: '01',
+    title: 'Training Philosophy & How to Use This Guide',
+    pages: 'Pages 1–4',
+    description: 'Overview of the Tatjana × Zyvflo method, equipment checklist, and how to pace both 4-week phases.',
   },
   {
-    id: '2',
-    user: 'Sarah Chen',
-    rating: 4,
-    comment: 'Beautiful atmosphere and very creative dishes. The deconstructed tiramisu was a highlight.',
-    date: '2024-03-10',
+    number: '02',
+    title: 'Phase 01: Weeks 1–4 Foundation Blueprint',
+    pages: 'Pages 5–10',
+    description: 'Full workout schedule, rep schemes, warm-up sequence, and form execution cues for the first four weeks.',
   },
   {
-    id: '3',
-    user: 'Michael Ross',
-    rating: 5,
-    comment: 'Best fine dining experience in months. The attention to detail in the presentation is unmatched.',
-    date: '2024-03-05',
-  }
+    number: '03',
+    title: 'Phase 02: Weeks 5–8 Progression Blueprint',
+    pages: 'Pages 11–16',
+    description: 'Updated phase two splits, intensity progression rules, and targeted finishing work.',
+  },
+  {
+    number: '04',
+    title: 'Recovery, Habits & Progress Logbook',
+    pages: 'Pages 17–21',
+    description: 'Daily hydration and nutrition principles, active recovery notes, and printable/mobile tracking tables.',
+  },
+];
+
+export const PARTNERSHIP_TOPICS: PartnershipTopic[] = [
+  'UGC & Brand Collaboration',
+  'Fitness & Wellness Sponsorship',
+  'Beauty, Fashion & Lifestyle PR',
 ];

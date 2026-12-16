@@ -1,17 +1,24 @@
-export interface Review {
-  id: string;
-  user: string;
-  rating: number;
-  comment: string;
-  date: string;
+export interface ProgramPhase {
+  id: 'phase-1' | 'phase-2';
+  label: string;
+  weeks: string;
+  title: string;
+  summary: string;
+  focusAreas: {
+    heading: string;
+    detail: string;
+  }[];
+  weeklyHighlights: string[];
 }
 
-export interface Dish {
-  id: string;
-  name: string;
-  price: string;
+export interface GuideChapter {
+  number: string;
+  title: string;
+  pages: string;
   description: string;
-  image: string;
-  modelUrl: string; // URL for GLB file
-  category: 'Appetizer' | 'Main Course' | 'Dessert' | 'Drinks';
 }
+
+export type PartnershipTopic =
+  | 'UGC & Brand Collaboration'
+  | 'Fitness & Wellness Sponsorship'
+  | 'Beauty, Fashion & Lifestyle PR';
