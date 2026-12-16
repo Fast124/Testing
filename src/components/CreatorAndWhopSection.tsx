@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { ArrowUpRight, Check, Instagram, MapPin } from 'lucide-react';
 import { CREATOR_DATA, EBOOK_DATA } from '../constants';
 
 export function CreatorAndWhopSection() {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <section
       id="creator"
@@ -13,8 +16,20 @@ export function CreatorAndWhopSection() {
           <div>
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-6">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-[#0F1115] text-white flex items-center justify-center font-display text-2xl font-bold shrink-0">
-                  T
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-zinc-200 bg-zinc-100 shrink-0">
+                  {!imgError && CREATOR_DATA.avatarUrl ? (
+                    <img
+                      src={CREATOR_DATA.avatarUrl}
+                      alt={CREATOR_DATA.name}
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgError(true)}
+                      className="w-full h-full object-cover scale-[1.04]"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-[#0F1115] text-white flex items-center justify-center font-display text-2xl font-bold">
+                      T
+                    </div>
+                  )}
                 </div>
                 <div>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1115]">

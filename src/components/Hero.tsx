@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { ArrowUpRight, BookOpen, Check } from 'lucide-react';
-import { EBOOK_DATA } from '../constants';
+import { CREATOR_DATA, EBOOK_DATA } from '../constants';
 
 export function Hero() {
+  const [avatarError, setAvatarError] = useState(false);
+
   return (
     <section
       id="top"
@@ -10,13 +13,30 @@ export function Hero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         {/* Left Column: Editorial Offer & Primary Whop CTA */}
         <div className="lg:col-span-7 flex flex-col justify-center">
-          <p className="text-xs font-medium tracking-wide text-zinc-600 mb-3">
-            {EBOOK_DATA.collabCredit}
-            <span aria-hidden="true" className="mx-2 text-zinc-400">
-              ·
-            </span>
-            Digital Fitness Guide
-          </p>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-9 h-9 rounded-full overflow-hidden border border-zinc-200 bg-zinc-100 shrink-0">
+              {!avatarError && CREATOR_DATA.avatarUrl ? (
+                <img
+                  src={CREATOR_DATA.avatarUrl}
+                  alt={CREATOR_DATA.name}
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarError(true)}
+                  className="w-full h-full object-cover scale-[1.04]"
+                />
+              ) : (
+                <div className="w-full h-full bg-[#0F1115] text-white flex items-center justify-center font-display text-sm font-bold">
+                  T
+                </div>
+              )}
+            </div>
+            <p className="text-xs font-medium tracking-wide text-zinc-600">
+              {EBOOK_DATA.collabCredit}
+              <span aria-hidden="true" className="mx-2 text-zinc-400">
+                ·
+              </span>
+              Digital Fitness Guide
+            </p>
+          </div>
 
           <h1 className="font-display text-5xl sm:text-6xl lg:text-[66px] font-bold leading-[0.96] tracking-tight text-[#0F1115] text-balance max-w-2xl">
             {EBOOK_DATA.title}

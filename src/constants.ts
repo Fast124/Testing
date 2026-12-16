@@ -22,6 +22,7 @@ export const EBOOK_DATA = {
 
 export const CREATOR_DATA = {
   name: 'Tatjana',
+  avatarUrl: '/assets/aistudio/Screenshot_20261216_135349_2b2bad8f.jpg',
   title: 'Digital Creator · Fitness & Wellness',
   instagramHandle: '@tanjica.tatjana',
   instagramUrl: 'https://www.instagram.com/tanjica.tatjana/',
