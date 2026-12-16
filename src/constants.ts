@@ -1,14 +1,14 @@
 import { GuideChapter, PartnershipTopic, ProgramPhase } from './types';
 
 export const EBOOK_DATA = {
-  title: '8-Week Two-Phase Training Guide',
-  subtitle: '21-page structured fitness guide crafted for consistency, strength, and sustainable progression.',
+  title: 'The Sculpt & Strength Blueprint',
+  subtitle: '21-page structured fitness guide crafted for consistency, strength, and sustainable progression across 8 weeks and two phases.',
   collabCredit: 'Tatjana × Zyvflo',
   pageCount: '21 Pages',
   duration: '8 Weeks · Two Phases',
   formats: 'Instant PDF + Mobile EPUB',
   platform: 'Whop',
-  whopUrl: 'https://whop.com',
+  whopUrl: 'https://whop.com/zyvflo/the-sculpt-and-strength-blueprint/',
   originalPrice: '$18.74',
   salePrice: '$14.99',
   discountNote: '20% ongoing discount applied automatically — no code needed',

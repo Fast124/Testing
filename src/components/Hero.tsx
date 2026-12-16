@@ -19,7 +19,7 @@ export function Hero() {
           </p>
 
           <h1 className="font-display text-5xl sm:text-6xl lg:text-[66px] font-bold leading-[0.96] tracking-tight text-[#0F1115] text-balance max-w-2xl">
-            8-Week Two-Phase Training Guide
+            {EBOOK_DATA.title}
           </h1>
 
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-600 max-w-xl">
@@ -108,12 +108,14 @@ export function Hero() {
             {/* Cover Focal Typography */}
             <div className="relative z-10 my-8">
               <p className="font-mono text-xs uppercase tracking-widest text-[#FB7185] mb-3">
-                Training Edition
+                8 Weeks · Two Phases
               </p>
               <h2 className="font-display text-5xl sm:text-6xl font-bold uppercase leading-[0.9] tracking-tight text-white">
-                8 Weeks
+                The Sculpt &amp;
                 <br />
-                Two Phases
+                Strength
+                <br />
+                Blueprint
               </h2>
               <p className="mt-4 text-sm text-zinc-300 max-w-xs leading-relaxed">
                 Structured gym progression built around two focused 4-week phases.
